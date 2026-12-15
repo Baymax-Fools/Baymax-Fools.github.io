@@ -28,7 +28,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://baymax-fools.github.io/photos/Zero-knowledge-proofs(%E9%9B%B6%E7%9F%A5%E8%AF%86%E8%AF%81%E6%98%8E)/1.png">
 <meta property="article:published_time" content="2026-09-14T06:48:44.000Z">
-<meta property="article:modified_time" content="2026-11-03T06:55:19.127Z">
+<meta property="article:modified_time" content="2026-12-15T08:02:01.787Z">
 <meta property="article:author" content="Baymax">
 <meta property="article:tag" content="crypto">
 <meta property="article:tag" content="密码协议">
@@ -230,7 +230,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          5.4k words
+          5.6k words
         
       </span>
     
@@ -241,7 +241,7 @@
         
         
         
-          45 mins
+          47 mins
         
       </span>
     
@@ -327,6 +327,10 @@
 
 <p>注：<strong>Soundness vs Special Soundness</strong>。普通可靠性说：不知道 $w$ 的 P 骗过 V 的概率不超过 $1/2^t$（挑战空间大小分之一）。特殊可靠性是更强的性质：它直接蕴含普通可靠性（不知道 $w$ 就答不了两个不同的 $e$，单轮成功全凭运气），还额外送一个 <strong>witness 提取器</strong>——后面 Fiat-Shamir 的安全证明、攻击者的”爆私钥”，全靠它。</p>
 <p>再补一个”证明知识”的角度：承诺 $a$ 发出后，能对<strong>一个</strong> $e$ 给出合法 $z$，可能只是运气（$1/2^t$）；能对<strong>两个不同</strong> $e$ 都给出合法 $z$，就等价于本地能产出两份接受转录，等价于能算出 $w$。所以”能以不可忽略概率说服 V” ⇒ “$w$（或算出它的材料）就在 P 脑子里”——这就是”证明知识”的形式化含义（Bellare–Goldreich ‘92 的 extractor 定义）。</p>
+<ul>
+<li><strong>特殊可靠性（2-Special Soundness）</strong>： 存在一个高效（多项式时间）的提取算法 <code>E</code>：对任意陈述 <code>x</code>，只要给出<strong>同一首轮承诺 <code>a</code></strong>、对应<strong>两个不同挑战 <code>e ≠ e&#39;</code></strong> 的两份被 V 接受的转录 <code>(a, e, z)</code> 和 <code>(a, e&#39;, z&#39;)</code>，<code>E</code> 就能直接算出 <code>x</code> 的合法见证（私钥）<code>w</code>。</li>
+<li><strong>推广到 <code>κ</code>-特殊可靠性（<code>κ</code>-Special Soundness）</strong>： 把“2 个不同挑战”换成“<strong><code>κ</code> 个不同挑战</strong>”——同一承诺 <code>a</code> 下，只要有 <code>κ</code> 个不同挑战的转录通过验证，提取器 <code>E</code> 就能直接算出合法见证 <code>w</code>。</li>
+</ul>
 <h3 id="特殊诚实验证者零知识-SHVZK"><a href="#特殊诚实验证者零知识-SHVZK" class="headerlink" title="特殊诚实验证者零知识 SHVZK"></a>特殊诚实验证者零知识 SHVZK</h3><p><strong>SHVZK（Special Honest Verifier Zero-Knowledge）：只要 V 按协议老老实实出随机挑战，它从转录里学不到任何关于 $w$ 的东西。</strong></p>
 <p>证明思路是<strong>模拟器（Simulator）</strong>：不掌握 $w$ 的一方也能造出与真实转录分布一致的”假转录”——把协议倒着走一遍：</p>
 <p>1、先随机选 $z$、$e$<br>2、倒着算承诺 $a = g^z \cdot y^{-e} \bmod p$<br>3、输出 $(a, e, z)$</p>
@@ -410,7 +414,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>Updated on</div>
-          <div>November 3, 2026</div>
+          <div>December 15, 2026</div>
         </div>
       
       
