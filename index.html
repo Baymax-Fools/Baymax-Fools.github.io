@@ -236,7 +236,7 @@
       
       <a class="index-excerpt index-excerpt__noimg" href="/2026/12/29/crypto/PKI%E4%B8%8EX509%E8%AF%81%E4%B9%A6/" target="_self">
         <div>
-          PKI 与 X.509注：接上一篇《TLS 协议》留的坑——那篇里只把证书压成了一句话“身份 + 公钥的 CA 背书，链爬到根为止”，这篇把这套信任体系本身拆开看一遍。 PKI（Public Key Infrastructure）不是某一个算法或软件，而是围绕“证书的签发、分发、验证、吊销”建起来的一整套角色、规则和文件格式。核心角色四个：  Root CA（根证书颁发机构）：信任的终点，公钥以自
+          PKI 与 X.509PKI（Public Key Infrastructure）不是某一个算法或软件，而是围绕“证书的签发、分发、验证、吊销”建起来的一整套角色、规则和文件格式。核心角色四个：  Root CA（根证书颁发机构）：信任的终点，公钥以自签名证书的形式预装在操作系统和浏览器里（全网一共百来家）；私钥常年离线锁在 HSM 里，平时绝不直接签发网站证书； Intermediate CA（
         </div>
       </a>
 
